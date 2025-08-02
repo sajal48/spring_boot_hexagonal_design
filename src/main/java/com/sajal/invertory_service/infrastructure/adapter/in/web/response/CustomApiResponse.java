@@ -25,7 +25,7 @@ public class CustomApiResponse<T> {
 
     /**
      * Creates a successful response with data.
-     *
+     * 
      * @param data the response data
      * @param <T> the type of data
      * @return success response
@@ -36,7 +36,7 @@ public class CustomApiResponse<T> {
 
     /**
      * Creates an error response with error message.
-     *
+     * 
      * @param errorMessage the error message
      * @param <T> the type of data
      * @return error response
@@ -47,7 +47,7 @@ public class CustomApiResponse<T> {
 
     /**
      * Creates a successful response without data.
-     *
+     * 
      * @param <T> the type of data
      * @return success response
      */

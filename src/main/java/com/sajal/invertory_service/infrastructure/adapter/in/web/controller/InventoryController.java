@@ -39,20 +39,20 @@ public class InventoryController {
 
     /**
      * Creates a new inventory item.
-     *
+     * 
      * @param requestDto the inventory creation request
      * @return the created inventory item
      */
     @PostMapping
     public ResponseEntity<CustomApiResponse<InventoryResponseDto>> createInventory(
             @Valid @RequestBody CreateInventoryRequestDto requestDto) {
-
+        
         log.info("Creating inventory item with SKU: {}", requestDto.getSku());
-
+        
         Inventory inventory = inventoryMapper.toDomain(requestDto);
         Inventory createdInventory = inventoryServicePort.createInventory(inventory);
         InventoryResponseDto responseDto = inventoryMapper.toResponseDto(createdInventory);
-
+        
         return ResponseEntity.status(HttpStatus.CREATED)
                 .header("ETag", String.valueOf(createdInventory.getVersion()))
                 .body(CustomApiResponse.success(responseDto));
@@ -60,7 +60,7 @@ public class InventoryController {
 
     /**
      * Retrieves all inventory items with optional pagination.
-     *
+     * 
      * @param page the page number (default: 0)
      * @param size the page size (default: 20)
      * @param sort the sort field and direction (default: "createdDate,desc")
@@ -71,28 +71,28 @@ public class InventoryController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
             @RequestParam(defaultValue = "createdDate,desc") String sort) {
-
+        
         log.info("Retrieving inventory items - page: {}, size: {}, sort: {}", page, size, sort);
-
-        if (page == 0 && size == 20 && sort.equals("createdDate,desc") &&
+        
+        if (page == 0 && size == 20 && sort.equals("createdDate,desc") && 
             inventoryServicePort.getTotalCount() <= 20) {
             // Simple case: return all items without pagination metadata
             List<Inventory> inventoryList = inventoryServicePort.getAllInventory();
             List<InventoryResponseDto> responseDtoList = inventoryMapper.toResponseDtoList(inventoryList);
             return ResponseEntity.ok(CustomApiResponse.success(responseDtoList));
         }
-
+        
         // Parse sort parameter
         String[] sortParams = sort.split(",");
         String sortField = sortParams[0];
-        Sort.Direction direction = sortParams.length > 1 && sortParams[1].equalsIgnoreCase("desc")
+        Sort.Direction direction = sortParams.length > 1 && sortParams[1].equalsIgnoreCase("desc") 
                 ? Sort.Direction.DESC : Sort.Direction.ASC;
-
+        
         Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortField));
         Page<Inventory> inventoryPage = inventoryServicePort.getAllInventory(pageable);
-
+        
         List<InventoryResponseDto> responseDtoList = inventoryMapper.toResponseDtoList(inventoryPage.getContent());
-
+        
         // Create paginated response
         Map<String, Object> paginatedResponse = new HashMap<>();
         paginatedResponse.put("content", responseDtoList);
@@ -102,23 +102,23 @@ public class InventoryController {
         paginatedResponse.put("pageSize", inventoryPage.getSize());
         paginatedResponse.put("last", inventoryPage.isLast());
         paginatedResponse.put("first", inventoryPage.isFirst());
-
+        
         return ResponseEntity.ok(CustomApiResponse.success(paginatedResponse));
     }
 
     /**
      * Retrieves an inventory item by ID.
-     *
+     * 
      * @param id the inventory ID
      * @return the inventory item
      */
     @GetMapping("/{id}")
     public ResponseEntity<CustomApiResponse<InventoryResponseDto>> getInventoryById(@PathVariable Long id) {
         log.info("Retrieving inventory item with ID: {}", id);
-
+        
         Inventory inventory = inventoryServicePort.getInventoryById(id);
         InventoryResponseDto responseDto = inventoryMapper.toResponseDto(inventory);
-
+        
         return ResponseEntity.ok()
                 .header("ETag", String.valueOf(inventory.getVersion()))
                 .body(CustomApiResponse.success(responseDto));
@@ -126,7 +126,7 @@ public class InventoryController {
 
     /**
      * Updates an existing inventory item.
-     *
+     * 
      * @param id the inventory ID
      * @param requestDto the update request
      * @param ifMatch the If-Match header for optimistic locking
@@ -137,13 +137,13 @@ public class InventoryController {
             @PathVariable Long id,
             @Valid @RequestBody UpdateInventoryRequestDto requestDto,
             @RequestHeader("If-Match") Long ifMatch) {
-
+        
         log.info("Updating inventory item with ID: {}", id);
-
+        
         Inventory updatedInventory = inventoryMapper.toDomain(requestDto);
         Inventory savedInventory = inventoryServicePort.updateInventory(id, updatedInventory, ifMatch);
         InventoryResponseDto responseDto = inventoryMapper.toResponseDto(savedInventory);
-
+        
         return ResponseEntity.ok()
                 .header("ETag", String.valueOf(savedInventory.getVersion()))
                 .body(CustomApiResponse.success(responseDto));
@@ -151,7 +151,7 @@ public class InventoryController {
 
     /**
      * Reduces inventory quantity.
-     *
+     * 
      * @param id the inventory ID
      * @param adjustmentDto the quantity adjustment request
      * @return the updated inventory item
@@ -160,12 +160,12 @@ public class InventoryController {
     public ResponseEntity<CustomApiResponse<InventoryResponseDto>> reduceQuantity(
             @PathVariable Long id,
             @Valid @RequestBody QuantityAdjustmentDto adjustmentDto) {
-
+        
         log.info("Reducing quantity for inventory ID: {}, amount: {}", id, adjustmentDto.getAmount());
-
+        
         Inventory updatedInventory = inventoryServicePort.reduceInventoryQuantity(id, adjustmentDto.getAmount());
         InventoryResponseDto responseDto = inventoryMapper.toResponseDto(updatedInventory);
-
+        
         return ResponseEntity.ok()
                 .header("ETag", String.valueOf(updatedInventory.getVersion()))
                 .body(CustomApiResponse.success(responseDto));
@@ -173,7 +173,7 @@ public class InventoryController {
 
     /**
      * Increases inventory quantity.
-     *
+     * 
      * @param id the inventory ID
      * @param adjustmentDto the quantity adjustment request
      * @return the updated inventory item
@@ -182,12 +182,12 @@ public class InventoryController {
     public ResponseEntity<CustomApiResponse<InventoryResponseDto>> increaseQuantity(
             @PathVariable Long id,
             @Valid @RequestBody QuantityAdjustmentDto adjustmentDto) {
-
+        
         log.info("Increasing quantity for inventory ID: {}, amount: {}", id, adjustmentDto.getAmount());
-
+        
         Inventory updatedInventory = inventoryServicePort.increaseInventoryQuantity(id, adjustmentDto.getAmount());
         InventoryResponseDto responseDto = inventoryMapper.toResponseDto(updatedInventory);
-
+        
         return ResponseEntity.ok()
                 .header("ETag", String.valueOf(updatedInventory.getVersion()))
                 .body(CustomApiResponse.success(responseDto));
@@ -195,16 +195,16 @@ public class InventoryController {
 
     /**
      * Deletes an inventory item by ID.
-     *
+     * 
      * @param id the inventory ID
      * @return success response
      */
     @DeleteMapping("/{id}")
     public ResponseEntity<CustomApiResponse<Void>> deleteInventory(@PathVariable Long id) {
         log.info("Deleting inventory item with ID: {}", id);
-
+        
         inventoryServicePort.deleteInventory(id);
-
+        
         return ResponseEntity.ok(CustomApiResponse.success());
     }
 }

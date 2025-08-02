@@ -29,7 +29,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<CustomApiResponse<Object>> handleEntityNotFoundException(
             EntityNotFoundException ex, WebRequest request) {
-
+        
         log.warn("Entity not found: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(CustomApiResponse.error(ex.getMessage()));
@@ -41,7 +41,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(OptimisticLockingFailureException.class)
     public ResponseEntity<CustomApiResponse<Object>> handleOptimisticLockingFailure(
             OptimisticLockingFailureException ex, WebRequest request) {
-
+        
         log.warn("Optimistic locking failure: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(CustomApiResponse.error("The resource has been modified by another user. Please refresh and try again."));
@@ -53,7 +53,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<CustomApiResponse<Object>> handleIllegalArgumentException(
             IllegalArgumentException ex, WebRequest request) {
-
+        
         log.warn("Invalid argument: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(CustomApiResponse.error(ex.getMessage()));
@@ -65,7 +65,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(IllegalStateException.class)
     public ResponseEntity<CustomApiResponse<Object>> handleIllegalStateException(
             IllegalStateException ex, WebRequest request) {
-
+        
         log.warn("Invalid state: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(CustomApiResponse.error(ex.getMessage()));
@@ -77,7 +77,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<CustomApiResponse<Object>> handleValidationExceptions(
             MethodArgumentNotValidException ex) {
-
+        
         Map<String, String> errors = new HashMap<>();
         ex.getBindingResult().getAllErrors().forEach((error) -> {
             String fieldName = ((FieldError) error).getField();
@@ -86,10 +86,10 @@ public class GlobalExceptionHandler {
         });
 
         log.warn("Validation errors: {}", errors);
-
+        
         StringBuilder errorMessage = new StringBuilder("Validation failed: ");
         errors.forEach((field, message) -> errorMessage.append(field).append(" - ").append(message).append("; "));
-
+        
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(CustomApiResponse.error(errorMessage.toString()));
     }
@@ -100,7 +100,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<CustomApiResponse<Object>> handleGenericException(
             Exception ex, WebRequest request) {
-
+        
         log.error("Unexpected error occurred: {}", ex.getMessage(), ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(CustomApiResponse.error("An unexpected error occurred. Please try again later."));

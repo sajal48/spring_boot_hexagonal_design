@@ -16,7 +16,7 @@ public interface InventoryRepositoryPort {
 
     /**
      * Saves an inventory item.
-     *
+     * 
      * @param inventory the inventory item to save
      * @return the saved inventory item
      */
@@ -24,7 +24,7 @@ public interface InventoryRepositoryPort {
 
     /**
      * Finds an inventory item by its ID.
-     *
+     * 
      * @param id the inventory ID
      * @return optional containing the inventory if found
      */
@@ -32,7 +32,7 @@ public interface InventoryRepositoryPort {
 
     /**
      * Finds an inventory item by its SKU.
-     *
+     * 
      * @param sku the stock keeping unit
      * @return optional containing the inventory if found
      */
@@ -40,14 +40,14 @@ public interface InventoryRepositoryPort {
 
     /**
      * Finds all inventory items.
-     *
+     * 
      * @return list of all inventory items
      */
     List<Inventory> findAll();
 
     /**
      * Finds all inventory items with pagination.
-     *
+     * 
      * @param pageable pagination information
      * @return page of inventory items
      */
@@ -55,7 +55,7 @@ public interface InventoryRepositoryPort {
 
     /**
      * Checks if an inventory item exists by ID.
-     *
+     * 
      * @param id the inventory ID
      * @return true if exists, false otherwise
      */
@@ -63,7 +63,7 @@ public interface InventoryRepositoryPort {
 
     /**
      * Checks if an inventory item exists by SKU.
-     *
+     * 
      * @param sku the stock keeping unit
      * @return true if exists, false otherwise
      */
@@ -71,14 +71,14 @@ public interface InventoryRepositoryPort {
 
     /**
      * Deletes an inventory item by ID.
-     *
+     * 
      * @param id the inventory ID
      */
     void deleteById(Long id);
 
     /**
      * Counts the total number of inventory items.
-     *
+     * 
      * @return the total count
      */
     long count();

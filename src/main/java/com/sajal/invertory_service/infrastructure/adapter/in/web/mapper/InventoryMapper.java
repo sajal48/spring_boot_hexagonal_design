@@ -17,7 +17,7 @@ public class InventoryMapper {
 
     /**
      * Converts CreateInventoryRequestDto to Inventory domain entity.
-     *
+     * 
      * @param requestDto the request DTO
      * @return the domain entity
      */
@@ -36,7 +36,7 @@ public class InventoryMapper {
 
     /**
      * Converts UpdateInventoryRequestDto to Inventory domain entity.
-     *
+     * 
      * @param requestDto the request DTO
      * @return the domain entity
      */
@@ -55,7 +55,7 @@ public class InventoryMapper {
 
     /**
      * Converts Inventory domain entity to InventoryResponseDto.
-     *
+     * 
      * @param inventory the domain entity
      * @return the response DTO
      */
@@ -79,7 +79,7 @@ public class InventoryMapper {
 
     /**
      * Converts a list of Inventory domain entities to a list of InventoryResponseDto.
-     *
+     * 
      * @param inventoryList the list of domain entities
      * @return the list of response DTOs
      */
